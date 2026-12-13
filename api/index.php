@@ -1,8 +1,12 @@
 
 <?php
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+if (headers_sent($file, $line)) {
+    error_log("OUTPUT SUDAH TERKIRIM DARI: {$file}, BARIS: {$line}");
+} else {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 }
 
 $requestUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
