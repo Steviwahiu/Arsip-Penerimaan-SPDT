@@ -1,0 +1,36 @@
+
+<?php
+
+$requestUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$requestUri = '/' . ltrim($requestUri, '/');
+
+// Halaman awal
+if ($requestUri === '/') {
+    require dirname(__DIR__) . '/public/login.php';
+    exit;
+}
+
+// Daftar halaman aplikasi
+$allowedPages = [
+    '/login.php',
+    '/logout.php',
+    '/dashboard.php',
+    '/pengawas.php',
+    '/pencacah.php',
+    '/tanda-terima.php',
+    '/rekapitulasi.php',
+    '/export-rekapitulasi-excel.php',
+    '/users-tambah.php',
+    '/users-edit.php',
+    '/users-status.php',
+];
+
+// Jalankan halaman jika diizinkan
+if (in_array($requestUri, $allowedPages, true)) {
+    require dirname(__DIR__) . '/public' . $requestUri;
+    exit;
+}
+
+// Halaman tidak ditemukan
+http_response_code(404);
+echo 'Halaman tidak ditemukan.';

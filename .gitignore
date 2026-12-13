@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+*.sql
+*.log
+
+.DS_Store
+Thumbs.db
+
+vendor/
+node_modules/
+
+.vercel/
