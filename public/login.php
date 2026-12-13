@@ -1,9 +1,12 @@
 <?php
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 require_once __DIR__ . '/../app/config/DatabaseConnection.php';
 require_once __DIR__ . '/../app/helpers/functions.php';
+
 
 if (isLoggedIn()) {
     redirect('dashboard.php');
