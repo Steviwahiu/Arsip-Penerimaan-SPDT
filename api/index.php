@@ -20,6 +20,7 @@ $allowedPages = [
     '/tanda-terima.php',
     '/rekapitulasi.php',
     '/export-rekapitulasi-excel.php',
+    '/users.php',
     '/users-tambah.php',
     '/users-edit.php',
     '/users-status.php',
