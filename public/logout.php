@@ -6,5 +6,5 @@ $_SESSION = [];
 
 session_destroy();
 
-header("Location: login.php");
+header("Location: /tanda-terima-ntp/public/login.php");
 exit;
