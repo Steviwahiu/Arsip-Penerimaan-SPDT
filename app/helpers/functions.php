@@ -1,4 +1,3 @@
-
 <?php
 
 function redirect(string $url): never

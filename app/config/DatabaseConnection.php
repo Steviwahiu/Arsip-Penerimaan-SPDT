@@ -1,6 +1,4 @@
-
 <?php
-
 class DatabaseConnection
 {
     private static ?PDO $connection = null;
