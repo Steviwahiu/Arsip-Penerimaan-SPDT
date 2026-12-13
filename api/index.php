@@ -1,15 +1,10 @@
 
 <?php
 
-if (headers_sent($file, $line)) {
-    error_log("OUTPUT SUDAH TERKIRIM DARI: {$file}, BARIS: {$line}");
-} else {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-}
+session_start();
 
 $requestUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$requestUri = '/' . ltrim($requestUri, '/');
 
 // Halaman awal
 if ($requestUri === '/') {
